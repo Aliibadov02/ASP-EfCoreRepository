@@ -1,0 +1,64 @@
+﻿@model AddProductVM
+
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-body-tertiary">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-5 col-lg-6 col-md-8">
+
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                    <div class="bg-gradient p-4 text-center border-bottom">
+                        <h3 class="fw-bold mb-1">New Product</h3>
+                        <small class="text-muted">Create product entry</small>
+                    </div>
+
+                    <div class="card-body p-4 p-md-5">
+                        <form asp-controller="Admin" asp-action="AddProduct" method="post">
+
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold small text-secondary">Product Name</label>
+                                <input asp-for="Name" class="form-control form-control-lg rounded-3" placeholder="Product name" />
+                                <span asp-validation-for="Name" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold small text-secondary">Price</label>
+                                <input asp-for="Price" class="form-control form-control-lg rounded-3" placeholder="0.00" />
+                                <span asp-validation-for="Price" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold small text-secondary">Description</label>
+                                <textarea asp-for="Description" class="form-control rounded-3" rows="4" placeholder="Short description"></textarea>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold small text-secondary">Category</label>
+                                <select asp-for="CategoriId" class="form-select form-select-lg rounded-3">
+                                    <option value="">Choose category</option>
+                                    @if (ViewBag.Categories != null)
+                                    {
+                                        foreach (var c in ViewBag.Categories)
+                                        {
+                                            <option value="@c.Id">@c.Name</option>
+                                        }
+                                    }
+                                </select>
+                                <span asp-validation-for="CategoriId" class="text-danger small"></span>
+                            </div>
+
+                            <button type="submit" class="btn btn-dark btn-lg w-100 rounded-3">
+                                Save Product
+                            </button>
+
+                        </form>
+                    </div>
+                </div>
+
+                <div class="text-center mt-3">
+                    <small class="text-muted">Admin Product Module</small>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
